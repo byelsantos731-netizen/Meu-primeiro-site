@@ -3,21 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.L.F.R.E.D. — Central de Comando NexByel & Estudos 7º D</title>
+  <title>NexByel — Criação de Sites Profissionais</title>
   <style>
     :root {
       --bg: #07070b;
-      --bg-card: #101018;
-      --bg-soft: #171724;
-      --border: rgba(255, 255, 255, 0.09);
-      --pink: #ff1488;
-      --pink-glow: rgba(255, 20, 136, 0.28);
-      --cyan: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --card: #101018;
+      --soft: #171724;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #ff1488;
+      --accent-glow: rgba(255, 20, 136, 0.3);
+      --text: #ffffff;
+      --muted: #a1a1aa;
     }
 
     * {
@@ -28,736 +24,280 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, #1b0a1a 0%, var(--bg) 48%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 48px;
+      line-height: 1.6;
     }
 
-    /* TOPBAR */
-    .topbar {
+    .banner-top {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .banner-top.active {
+      display: block;
+    }
+
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
-      background: rgba(7, 7, 11, 0.88);
-      backdrop-filter: blur(14px);
+      z-index: 30;
+      background: rgba(7, 7, 11, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-left {
+      padding: 16px 24px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 12px;
     }
 
-    .dots-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
     }
 
-    .dots-btn:hover {
-      border-color: var(--pink);
-      box-shadow: 0 0 14px var(--pink-glow);
-    }
-
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title strong {
-      font-size: 16px;
-      letter-spacing: 0.8px;
-      color: #fff;
-    }
-
-    .brand-title strong span {
-      color: var(--pink);
-    }
-
-    .brand-title small {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .logo span {
+      color: var(--accent);
     }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      padding: 9px 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
-      transition: 0.2s;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      box-shadow: 0 6px 22px var(--accent-glow);
+      transition: 0.2s;
     }
 
     .btn:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      filter: brightness(1.08);
     }
 
-    .btn-pink {
-      background: linear-gradient(135deg, var(--pink), #c40064);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 6px 20px var(--pink-glow);
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      box-shadow: none;
     }
 
-    .btn-cyan {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-
-    .btn-green {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-
-    /* CONTAINER */
     .container {
-      max-width: 1220px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+      padding: 0 20px;
     }
 
-    /* HERO ALFRED */
     .hero {
-      background: linear-gradient(135deg, rgba(255, 20, 136, 0.12), rgba(16, 16, 24, 0.96));
-      border: 1px solid rgba(255, 20, 136, 0.3);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      padding: 72px 0 54px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
     }
 
     .hero h1 {
-      font-size: 21px;
-      margin-bottom: 6px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 14px;
-      max-width: 680px;
-      line-height: 1.5;
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 17px;
     }
 
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .section {
+      padding: 48px 0;
     }
 
-    /* KPI GRID */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 8px;
     }
 
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .kpi-card span {
-      display: block;
-      font-size: 12px;
+    .section-sub {
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 28px;
+      font-size: 15px;
     }
 
-    .kpi-card strong {
-      font-size: 22px;
-      color: #fff;
-    }
-
-    /* GRID PRINCIPAL */
-    .main-grid {
+    .grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 920px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
     }
 
     .card {
-      background: var(--bg-card);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .card-header h2 {
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .card h3 {
+      font-size: 20px;
     }
 
-    .badge {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: rgba(255, 20, 136, 0.16);
-      color: #ff69b4;
-      border: 1px solid rgba(255, 20, 136, 0.35);
+    .price {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--accent);
     }
 
-    .badge-cyan {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .badge-amber {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    /* ESTUDO PROVAS 7º D */
-    .exam-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .exam-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
+    .card ul {
+      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-
-    .exam-item.priority {
-      border-color: rgba(255, 20, 136, 0.45);
-      box-shadow: inset 3px 0 0 var(--pink);
-    }
-
-    .exam-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .exam-title {
-      font-weight: 700;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    .exam-meta {
-      font-size: 12px;
-      color: var(--muted);
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 900;
     }
 
-    .exam-topics {
-      font-size: 13px;
-      color: #e2e8f0;
-      line-height: 1.45;
-    }
-
-    .exam-actions {
+    .order-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 620px;
+      margin: 0 auto;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .study-box {
-      background: #0b0b12;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #e2e8f0;
-      white-space: pre-line;
-    }
-
-    /* FORMULÁRIOS & INPUTS */
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      flex-direction: column;
+      gap: 14px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: #0b0b12;
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
+      color: #fff;
+      padding: 12px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--pink);
+      border-color: var(--accent);
     }
 
-    /* LISTAS DE CLIENTES E TAREFAS */
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-
-    .item-row {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .item-info strong {
-      display: block;
-      font-size: 14px;
-    }
-
-    .item-info small {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .done-text {
-      text-decoration: line-through;
-      opacity: 0.55;
-    }
-
-    /* DRAWER LATERAL ESQUERDO (3 PONTINHOS) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      z-index: 60;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(390px, 92vw);
-      background: #0d0d15;
-      border-right: 1px solid var(--border);
-      z-index: 70;
-      padding: 20px;
-      overflow-y: auto;
-      transform: translateX(-105%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .drawer-section h3 {
-      font-size: 14px;
-      color: #fff;
-    }
-
-    /* MODAL LIGAÇÃO ALFRED */
-    .call-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: radial-gradient(circle at center, #1e0b1f 0%, #050508 75%);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 26px 18px;
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
       text-align: center;
-    }
-
-    .call-modal.open {
-      display: flex;
-    }
-
-    .orb-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .alfred-orb {
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ff4da6, #8f0047);
-      box-shadow: 0 0 40px rgba(255, 20, 136, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      animation: pulseOrb 2.4s infinite ease-in-out;
-    }
-
-    .alfred-orb.listening {
-      box-shadow: 0 0 55px rgba(56, 189, 248, 0.8);
-      background: radial-gradient(circle, #38bdf8, #0369a1);
-    }
-
-    .alfred-orb.speaking {
-      box-shadow: 0 0 60px rgba(34, 197, 94, 0.8);
-      background: radial-gradient(circle, #4ade80, #15803d);
-    }
-
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    .call-transcript {
-      width: min(640px, 94vw);
-      background: rgba(16, 16, 24, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      max-height: 36vh;
-      overflow-y: auto;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .msg-bubble {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      white-space: pre-line;
-    }
-
-    .msg-user {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      align-self: flex-end;
-    }
-
-    .msg-alfred {
-      background: rgba(255, 20, 136, 0.14);
-      border: 1px solid rgba(255, 20, 136, 0.3);
-      align-self: flex-start;
-    }
-
-    .call-controls {
-      width: min(640px, 94vw);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .call-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .call-btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
 
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="dots-btn" id="openDrawerBtn" title="Gerenciar Alfred">⋮</button>
-      <div class="brand-title">
-        <strong><span>A.L.F.R.E.D.</span> — NEXBYEL</strong>
-        <small id="clockStatus">Carregando sistema...</small>
-      </div>
-    </div>
+  <div class="banner-top" id="promoBanner"></div>
 
-    <div class="topbar-actions">
-      <button class="btn btn-cyan" id="studyNextExamBtn">📚 Estudar com Alfred (Próxima Prova)</button>
-      <button class="btn btn-pink" id="startCallBtn">📞 Ligar para Alfred</button>
-    </div>
+  <header>
+    <div class="logo" id="siteBrand">NEX<span>BYEL</span></div>
+    <a href="#encomendar" class="btn" id="headerCta">Pedir Meu Site</a>
   </header>
 
-  <!-- DRAWER LATERAL ESQUERDO (3 PONTINHOS) -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="alfredDrawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:16px;">⚙️ Gerenciar <span style="color:var(--pink);">Alfred</span></strong>
-      <button class="btn" id="closeDrawerBtn">✕</button>
-    </div>
-
-    <div class="drawer-section">
-      <h3>🎙️ Voz Natural do Alfred</h3>
-      <label style="font-size:12px;color:var(--muted);">Voz em Português (prioridade natural/neural):</label>
-      <select id="voiceSelect"></select>
-
-      <label style="font-size:12px;color:var(--muted);">Velocidade da fala: <span id="rateVal">1.02x</span></label>
-      <input type="range" id="rateRange" min="0.8" max="1.35" step="0.02" value="1.02" />
-
-      <label style="font-size:12px;color:var(--muted);">Tom da voz: <span id="pitchVal">1.00</span></label>
-      <input type="range" id="pitchRange" min="0.8" max="1.2" step="0.02" value="1.00" />
-
-      <button class="btn btn-green" id="testVoiceBtn">🔊 Testar voz do Alfred</button>
-    </div>
-
-    <div class="drawer-section">
-      <h3>⚡ Respostas Rápidas (Opcional)</h3>
-      <p style="font-size:12px;color:var(--muted);">
-        O Alfred já responde <strong>qualquer pergunta livremente</strong> sem precisar de palavra-chave. Aqui você pode salvar atalhos extras se quiser:
-      </p>
-      <input type="text" id="shortcutTrigger" placeholder="Ex.: status nexbyel" />
-      <input type="text" id="shortcutReply" placeholder="Ex.: Todos os projetos estão ativos, senhor." />
-      <button class="btn btn-pink" id="addShortcutBtn">+ Salvar atalho</button>
-      <div id="shortcutList" style="display:flex;flex-direction:column;gap:6px;"></div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>💾 Backup dos Dados</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" id="exportBackupBtn">⬇️ Exportar JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          ⬆️ Importar JSON
-          <input type="file" id="importBackupInput" accept=".json" style="display:none;" />
-        </label>
-      </div>
-    </div>
-  </aside>
-
-  <!-- MODAL DE LIGAÇÃO COM ALFRED -->
-  <div class="call-modal" id="callModal">
-    <div style="display:flex;justify-content:space-between;width:min(640px,94vw);align-items:center;">
-      <span class="badge">LIGAÇÃO ATIVA • RESPOSTA LIVRE</span>
-      <span id="callTimer" style="font-family:monospace;color:var(--muted);">00:00</span>
-    </div>
-
-    <div class="orb-wrap">
-      <div class="alfred-orb" id="alfredOrb">A</div>
-      <div>
-        <strong style="font-size:18px;" id="callStateTitle">Alfred Conectado</strong>
-        <p style="font-size:13px;color:var(--muted);" id="callStateSub">
-          Pergunte qualquer matéria da prova ou qualquer dúvida, sem palavra-chave.
-        </p>
-      </div>
-    </div>
-
-    <div class="call-transcript" id="callTranscript"></div>
-
-    <div class="call-controls">
-      <div class="call-input-row">
-        <input type="text" id="callTextInput" placeholder="Digite uma pergunta escolar ou comando para o Alfred..." />
-        <button class="btn btn-pink" id="callSendTextBtn">Enviar</button>
-      </div>
-      <div class="call-btns">
-        <button class="btn btn-cyan" id="toggleMicBtn">🎙️ Ouvir / Falar</button>
-        <button class="btn" id="stopSpeakBtn">🔇 Parar fala</button>
-        <button class="btn btn-danger" id="endCallBtn">📵 Encerrar Ligação</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTEÚDO PRINCIPAL -->
   <main class="container">
     <section class="hero">
-      <div>
-        <h1 id="heroGreeting">Olá, senhor. Sistema Alfred operacional.</h1>
-        <p>
-          Central integrada da <strong>NexByel</strong> com assistente <strong>Alfred</strong> para responder qualquer questão escolar ou dúvida geral, além do roteiro ordenado da <strong>Avaliação Final 3ª Unidade (7º D)</strong> começando pelas provas mais próximas.
-        </p>
-      </div>
-      <div class="hero-buttons">
-        <button class="btn btn-pink" onclick="openCallAndAsk('Quais são as próximas provas que estão chegando?')">
-          📅 Ver ordem das provas
-        </button>
-        <button class="btn btn-cyan" onclick="startGuidedStudy(0)">
-          🎯 Iniciar revisão pelo dia 17/12
-        </button>
+      <span class="tag" id="heroTag">Agência Digital & Web Design</span>
+      <h1 id="heroTitle">Sites modernos que transformam visitantes em clientes</h1>
+      <p id="heroSubtitle">
+        Criamos sites rápidos, responsivos e personalizados para restaurantes, barbearias, lojas e empresas locais.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="#planos" class="btn">Ver Planos e Preços</a>
+        <a href="#portfolio" class="btn btn-outline">Modelos Prontos</a>
       </div>
     </section>
 
-    <!-- KPIS -->
-    <section class="kpis">
-      <div class="kpi-card">
-        <span>Próxima Prova</span>
-        <strong style="color:var(--pink);">17/12 • Mat & Geo</strong>
-      </div>
-      <div class="kpi-card">
-        <span>Sites / Clientes NexByel</span>
-        <strong id="kpiClients">0</strong>
-      </div>
-      <div class="kpi-card">
-        <span>Receita Prevista</span>
-        <strong id="kpiRevenue">R$ 0</strong>
-      </div>
-      <div class="kpi-card">
-        <span>Missões Concluídas</span>
-        <strong id="kpiTasks">0/0</strong>
-      </div>
+    <section class="section" id="portfolio">
+      <h2 class="section-title">Modelos em Destaque</h2>
+      <p class="section-sub">Projetos criados sob medida com foco em conversão e velocidade.</p>
+      <div class="grid" id="portfolioGrid"></div>
     </section>
 
-    <!-- ESTUDOS COM ALFRED (AVALIAÇÃO FINAL 3ª UNIDADE - 7º D) -->
-    <section class="card">
-      <div class="card-header">
-        <h2>🎓 Plano de Estudos com Alfred — Avaliação Final 3ª Unidade (7º D)</h2>
-        <span class="badge">Ordem cronológica: 17/12 → 22/12</span>
-      </div>
-
-      <div class="study-box" id="alfredStudyOutput">
-        Clique em <strong>"Estudar com Alfred"</strong> em qualquer prova abaixo ou pergunte algo direto no campo abaixo. O Alfred começa pelas provas mais próximas (<strong>17/12: Matemática e Geografia</strong>) e segue até as últimas.
-      </div>
-
-      <div class="call-input-row">
-        <input type="text" id="quickQuestionInput" placeholder="Pergunte qualquer questão escolar ao Alfred (ex.: Como calcular porcentagem? O que foram as Revoltas Nativistas?)" />
-        <button class="btn btn-pink" id="quickQuestionBtn">Perguntar ao Alfred</button>
-      </div>
-
-      <div class="exam-list" id="examList"></div>
+    <section class="section" id="planos">
+      <h2 class="section-title">Planos e Investimento</h2>
+      <p class="section-sub">Escolha o pacote ideal para o seu negócio entrar no ar.</p>
+      <div class="grid" id="plansGrid"></div>
     </section>
 
-    <!-- GESTÃO NEXBYEL + TAREFAS DIÁRIAS -->
-    <section class="main-grid">
-      <!-- CLIENTES E SITES -->
-      <div class="card">
-        <div class="card-header">
-          <h2>💼 Clientes & Sites NexByel</h2>
-          <span class="badge badge-cyan">Portfólio & Pedidos</span>
-        </div>
-
-        <div class="form-row">
-          <input type="text" id="clientName" placeholder="Nome do cliente / empresa" />
-          <input type="text" id="clientPhone" placeholder="WhatsApp (ex: 71999999999)" />
-          <input type="number" id="clientValue" placeholder="Valor (R$)" />
-          <select id="clientStatus">
-            <option value="Briefing">Briefing</option>
-            <option value="Em Desenvolvimento">Em Desenvolvimento</option>
-            <option value="Revisão">Revisão</option>
-            <option value="Entregue">Entregue</option>
-          </select>
-        </div>
-        <button class="btn btn-pink" id="addClientBtn">+ Adicionar Site / Cliente</button>
-
-        <div class="list-stack" id="clientList"></div>
-      </div>
-
-      <!-- TAREFAS DIÁRIAS -->
-      <div class="card">
-        <div class="card-header">
-          <h2>✅ Missões Diárias & Casa</h2>
-          <span class="badge badge-amber">Rotina & Estudos</span>
-        </div>
-
-        <div class="form-row">
-          <input type="text" id="taskTitle" placeholder="Nova tarefa (ex: Revisar Porcentagem 17/12)" />
-          <select id="taskCat">
-            <option value="Estudos 7º D">Estudos 7º D</option>
-            <option value="NexByel">NexByel</option>
-            <option value="Casa">Casa</option>
-          </select>
-        </div>
-        <button class="btn btn-cyan" id="addTaskBtn">+ Adicionar Missão</button>
-
-        <div class="list-stack" id="taskList"></div>
+    <section class="section" id="encomendar">
+      <div class="order-box">
+        <h2 style="font-size:24px;">Solicitar Orçamento</h2>
+        <p style="color:var(--muted);font-size:14px;">Preencha os dados e finalize direto no WhatsApp.</p>
+        <input type="text" id="clientName" maxlength="80" placeholder="Seu nome ou nome da empresa" />
+        <select id="clientPlan"></select>
+        <textarea id="clientNotes" rows="3" maxlength="500" placeholder="Como você imagina o seu site?"></textarea>
+        <button class="btn" id="sendOrderBtn" style="justify-content:center;">Enviar Pedido no WhatsApp</button>
       </div>
     </section>
   </main>
 
+  <footer id="footerText">© 2026 NexByel — Todos os direitos reservados.</footer>
+
   <script>
-    // =========================================================
-    // 1. SANITIZAÇÃO ANTI-XSS
-    // =========================================================
+    const SITE_CONFIG_KEY = 'nexbyel_live_site_config_v1';
+
+    const DEFAULT_SITE_CONFIG = {
+      brandFirst: 'NEX',
+      brandSecond: 'BYEL',
+      accentColor: '#ff1488',
+      promoBanner: '',
+      heroTag: 'Agência Digital & Web Design',
+      heroTitle: 'Sites modernos que transformam visitantes em clientes',
+      heroSubtitle: 'Criamos sites rápidos, responsivos e personalizados para restaurantes, barbearias, lojas e empresas locais.',
+      whatsapp: '5571999999999',
+      footerText: '© 2026 NexByel — Todos os direitos reservados.',
+      portfolio: [
+        { title: 'Hamburgo Burguer', category: 'Restaurante & Delivery', desc: 'Cardápio digital interativo com pedido direto no WhatsApp.' },
+        { title: 'Barber Shop Elite', category: 'Barbearia', desc: 'Vitrine de cortes, tabela de preços e agendamento rápido.' },
+        { title: 'Game Store BR', category: 'Loja Digital', desc: 'Catálogo gamer em alto contraste com checkout Pix.' }
+      ],
+      plans: [
+        { name: 'Landing Page Express', price: 'R$ 199', features: ['Página única responsiva', 'Botão direto WhatsApp', 'Publicação gratuita'] },
+        { name: 'Site Profissional', price: 'R$ 349', features: ['Até 4 seções completas', 'Catálogo de produtos/serviços', 'Design exclusivo da marca'] },
+        { name: 'Loja / Sistema Sob Medida', price: 'R$ 599', features: ['Checkout Pix e formulário', 'Painel personalizado', 'Suporte prioritário'] }
+      ]
+    };
+
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -767,729 +307,206 @@
         .replace(/'/g, '&#039;');
     }
 
-    function normalizeText(text) {
-      return String(text ?? '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-    }
-
-    // =========================================================
-    // 2. CRONOGRAMA DAS PROVAS (7º D - SALVADOR) ORDENADO POR DATA
-    // =========================================================
-    const EXAMS_7D = [
-      {
-        order: 1,
-        date: '17/12',
-        priorityLabel: '1ª DATA • MAIS PRÓXIMA',
-        subject: 'Matemática',
-        teacher: 'Profª Sônia Cláudia',
-        topics: 'Razão, Proporção e Porcentagem.',
-        lesson: `📘 REVISÃO RÁPIDA — MATEMÁTICA (17/12)
-• Razão: é a divisão entre dois números (a/b, com b ≠ 0). Ex.: 3 meninas para 6 meninos = 3/6 = 1/2.
-• Proporção: é a igualdade entre duas razões (a/b = c/d). Regra de ouro: multiplique cruzado (a × d = b × c).
-• Porcentagem: é uma razão com denominador 100. Ex.: 25% de 200 = (25/100) × 200 = 50.
-💡 Dica do Alfred: Treine regra de três simples hoje porque ela resolve quase toda questão de proporção e porcentagem.`
-      },
-      {
-        order: 2,
-        date: '17/12',
-        priorityLabel: '1ª DATA • MAIS PRÓXIMA',
-        subject: 'Geografia',
-        teacher: 'Prof. Carlos',
-        topics: 'Dinâmica Populacional.',
-        lesson: `🌍 REVISÃO RÁPIDA — GEOGRAFIA (17/12)
-• Crescimento vegetativo (natural): diferença entre taxa de natalidade (nascimentos) e taxa de mortalidade (óbitos).
-• Migrações: emigração (sair de um lugar) e imigração (entrar em um lugar). Êxodo rural é a saída do campo para a cidade.
-• Densidade demográfica: número de habitantes dividido pela área (hab/km²). População absoluta é o total de habitantes.
-• Envelhecimento populacional: queda na natalidade + aumento da expectativa de vida.`
-      },
-      {
-        order: 3,
-        date: '18/12',
-        priorityLabel: '2ª DATA',
-        subject: 'História',
-        teacher: 'Prof. Alexandre',
-        topics: 'Revoltas Nativistas, Brasil Colônia, Escravidão no Brasil e I Reinado.',
-        lesson: `🏛️ REVISÃO RÁPIDA — HISTÓRIA (18/12)
-• Brasil Colônia: pacto colonial (exclusivo metropolitano), economia açucareira no Nordeste e mineração em Minas Gerais.
-• Escravidão no Brasil: base da mão de obra colonial e imperial, marcada por resistência (quilombos como Palmares, fugas e revoltas).
-• Revoltas Nativistas: conflitos locais contra abusos de Portugal, sem buscar independência total (ex.: Revolta de Beckman, Guerra dos Emboabas, Guerra dos Mascates, Revolta de Vila Rica).
-• I Reinado (1822–1831): governo de D. Pedro I, Constituição de 1824 (com o Poder Moderador), Confederação do Equador e abdicação em 1831.`
-      },
-      {
-        order: 4,
-        date: '18/12',
-        priorityLabel: '2ª DATA • TRABALHO ESCRITO',
-        subject: 'Cultura Baiana',
-        teacher: 'Profª Luana',
-        topics: 'Pesquisar vida e obra de um autor baiano (Carla Akotirene, Gregório de Mattos, Zélia Gattai ou Evanilton Gonçalves). Registrar reflexões sobre a importância para a cultura baiana em papel pautado com cabeçalho completo (sem capa). Entregar no dia da prova (18/12).',
-        lesson: `🎭 ORIENTAÇÃO — CULTURA BAIANA (ENTREGA EM 18/12)
-• Escolha 1 autor:
-  1. Carla Akotirene: pesquisadora e escritora baiana, referência nos estudos sobre interseccionalidade e pensamento negro.
-  2. Gregório de Mattos: poeta barroco nascido em Salvador ("Boca do Inferno"), famoso por poesias satíricas, líricas e religiosas.
-  3. Zélia Gattai: escritora memorialista, retratou a vida cotidiana, a imigração e a cultura da Bahia (ex.: "Anarquistas, Graças a Deus").
-  4. Evanilton Gonçalves: escritor/educador ligado à literatura e cultura baiana.
-• Regras obrigatórias: Papel pautado, cabeçalho completo, SEM capa, com suas reflexões sobre a importância do autor para a cultura baiana.`
-      },
-      {
-        order: 5,
-        date: '21/12',
-        priorityLabel: '3ª DATA',
-        subject: 'Língua Portuguesa',
-        teacher: 'Profª Jandiara',
-        topics: 'Gêneros textuais (notícias, poemas, HQs/tirinhas, contos de fadas e fábulas); textos literários e não literários; linguagem verbal e não verbal; classes gramaticais; termos essenciais da oração; mal/mau, sob/sobre, trás/traz; sinônimos, antônimos, homônimos e parônimos.',
-        lesson: `📝 REVISÃO RÁPIDA — LÍNGUA PORTUGUESA (21/12)
-• Literário x Não literário: literário usa linguagem figurada/artística (poema, conto, fábula); não literário informa com objetividade (notícia).
-• Linguagem verbal (palavras) x não verbal (imagens, gestos, placas) x mista (HQs/tirinhas).
-• Termos essenciais da oração: Sujeito (quem pratica/sofre a ação) e Predicado (tudo que se declara sobre o sujeito).
-• Ortografia chave:
-  - Mal (oposto de bem) x Mau (oposto de bom).
-  - Sob (embaixo de) x Sobre (em cima de / a respeito de).
-  - Trás (parte posterior, com preposição: para trás) x Traz (do verbo trazer).
-• Semântica: Sinônimos (sentido parecido), Antônimos (oposto), Homônimos (mesma pronúncia/escrita, sentido diferente), Parônimos (parecidos na escrita/som, ex.: comprimento/cumprimento).`
-      },
-      {
-        order: 6,
-        date: '21/12',
-        priorityLabel: '3ª DATA',
-        subject: 'Educação Digital',
-        teacher: 'Prof. Carlos',
-        topics: 'Fundamentos da Segurança Cibernética.',
-        lesson: `🛡️ REVISÃO RÁPIDA — EDUCAÇÃO DIGITAL (21/12)
-• Tríade CID: Confidencialidade (só autorizados acessam), Integridade (dados não alterados sem permissão) e Disponibilidade (sistema acessível quando necessário).
-• Boas práticas: senhas fortes e únicas, autenticação em dois fatores (2FA), cuidado com phishing (links e mensagens falsas), atualização de aplicativos e proteção de dados pessoais.`
-      },
-      {
-        order: 7,
-        date: '22/12',
-        priorityLabel: '4ª DATA',
-        subject: 'Ciências',
-        teacher: 'Profª Sônia Fraga',
-        topics: 'Máquinas simples, Calor e temperatura, Energia do corpo, Aquecimento global, efeito estufa e camada de ozônio.',
-        lesson: `🔬 REVISÃO RÁPIDA — CIÊNCIAS (22/12)
-• Máquinas simples: facilitam o trabalho aplicando menos força (alavanca, roldana/polia, plano inclinado, cunha, parafuso e roda com eixo).
-• Calor x Temperatura: Temperatura mede o grau de agitação das moléculas; Calor é a energia térmica em trânsito do corpo mais quente para o mais frio.
-• Energia do corpo: vem dos alimentos (energia química transformada pelo metabolismo em movimento e calor).
-• Atmosfera: Efeito estufa natural mantém a Terra aquecida; o excesso de gases poluentes intensifica o Aquecimento Global. Já a Camada de Ozônio filtra os raios ultravioleta (UV) do Sol.`
-      },
-      {
-        order: 8,
-        date: 'Sem prova escrita',
-        priorityLabel: 'AVALIAÇÃO CONTÍNUA & AVISOS',
-        subject: 'Arte/Música, Inglês e Ed. Física',
-        teacher: 'Raiden, Sandra Lee e Otávio',
-        topics: 'Arte/Música: Av1 caderno (3,0), Av2 pesquisa (3,0), Av3 auto-avaliação (4,0). Inglês: professora em licença aprimoramento. Ed. Física: sem prova escrita (avaliado pelas atividades da unidade). Final do ano letivo: 25/01/2027. 2ª chamada: 23/12 e 28/12.',
-        lesson: `📌 AVISOS IMPORTANTES DA UNIDADE
-• Arte/Música (Prof. Raiden): 3 avaliações — Av1 atividades em classe (até 3,0 pts), Av2 trabalhos de pesquisa em casa (até 3,0 pts) e Av3 auto-avaliação mediada (até 4,0 pts).
-• Inglês (Profª Sandra Lee): professora em licença aprimoramento.
-• Educação Física (Prof. Otávio): não haverá prova escrita; nota vem das atividades feitas na unidade.
-• Datas finais: 2ª chamada em 23/12/2026 (Português, Ed. Digital, Cultura Baiana, História) e 28/12/2026 (Matemática, Inglês, Ed. Física, Geografia). Encerramento do ano letivo: 25/01/2027.`
-      }
-    ];
-
-    // =========================================================
-    // 3. ESTADO PERSISTENTE
-    // =========================================================
-    const STORAGE_KEY = 'alfred_nexbyel_state_v2';
-    const defaultState = {
-      clients: [
-        { id: 1, name: 'Hamburgo Burguer', phone: '71999990001', value: 350, status: 'Entregue' }
-      ],
-      tasks: [
-        { id: 101, title: 'Revisar Razão, Proporção e Porcentagem (Prova 17/12)', cat: 'Estudos 7º D', done: false },
-        { id: 102, title: 'Revisar Dinâmica Populacional — Geografia (Prova 17/12)', cat: 'Estudos 7º D', done: false },
-        { id: 103, title: 'Fazer trabalho de Cultura Baiana em papel pautado (Entrega 18/12)', cat: 'Estudos 7º D', done: false }
-      ],
-      shortcuts: [
-        { trigger: 'ola alfred', reply: 'Olá, senhor. Estou pronto para ajudar nos seus estudos do 7º D ou nos projetos da NexByel.' }
-      ],
-      voiceSettings: {
-        voiceURI: '',
-        rate: 1.02,
-        pitch: 1.00
-      },
-      studyIndex: 0
-    };
-
-    let state = loadState();
-
-    function loadState() {
+    function getSiteConfig() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed
-        };
-      } catch (e) {
-        console.error('[LOG INTERNO]', e);
-        return structuredClone(defaultState);
+        const saved = localStorage.getItem(SITE_CONFIG_KEY);
+        if (!saved) return structuredClone(DEFAULT_SITE_CONFIG);
+        return { ...structuredClone(DEFAULT_SITE_CONFIG), ...JSON.parse(saved) };
+      } catch (_) {
+        return structuredClone(DEFAULT_SITE_CONFIG);
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('[LOG INTERNO]', e);
-      }
-      renderAll();
-    }
+    function renderSite() {
+      const cfg = getSiteConfig();
 
-    // =========================================================
-    // 4. MOTOR DE RESPOSTA INTELIGENTE DO ALFRED (ESCOLAR + GERAL)
-    // =========================================================
-    function askAlfredBrain(rawQuestion) {
-      const q = normalizeText(rawQuestion);
-      if (!q) return 'Pode falar ou digitar sua dúvida, senhor. Estou ouvindo.';
+      document.documentElement.style.setProperty('--accent', cfg.accentColor || '#ff1488');
+      document.getElementById('siteBrand').innerHTML = `${escapeHTML(cfg.brandFirst)}<span>${escapeHTML(cfg.brandSecond)}</span>`;
+      document.getElementById('heroTag').textContent = cfg.heroTag;
+      document.getElementById('heroTitle').textContent = cfg.heroTitle;
+      document.getElementById('heroSubtitle').textContent = cfg.heroSubtitle;
+      document.getElementById('footerText').textContent = cfg.footerText;
 
-      // 1. Checa atalhos personalizados opcionais
-      const matchedShortcut = state.shortcuts.find(s => q.includes(normalizeText(s.trigger)));
-      if (matchedShortcut) return matchedShortcut.reply;
-
-      // 2. Ordem das provas / cronograma
-      if (q.includes('proxima prova') || q.includes('proximas provas') || q.includes('ordem') || q.includes('calendario') || q.includes('cronograma') || q.includes('quais provas')) {
-        return `Senhor, aqui está a ordem exata das suas provas da 3ª Unidade (7º D), começando pelas mais próximas:
-1º) 17/12 — Matemática (Razão, Proporção, Porcentagem) e Geografia (Dinâmica Populacional).
-2º) 18/12 — História (Revoltas Nativistas, Brasil Colônia, Escravidão, I Reinado) e Cultura Baiana (entrega da pesquisa em papel pautado).
-3º) 21/12 — Língua Portuguesa e Educação Digital (Segurança Cibernética).
-4º) 22/12 — Ciências (Máquinas simples, Calor e temperatura, Energia do corpo, Aquecimento global e camada de ozônio).
-Quer que eu comece explicando Matemática ou Geografia do dia 17/12?`;
+      const banner = document.getElementById('promoBanner');
+      if (cfg.promoBanner && cfg.promoBanner.trim()) {
+        banner.textContent = cfg.promoBanner;
+        banner.classList.add('active');
+      } else {
+        banner.classList.remove('active');
       }
 
-      // 3. Matemática (17/12) + cálculos automáticos simples
-      const mathExpr = rawQuestion.replace(/,/g, '.').match(/(\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(\d+(?:\.\d+)?)/i);
-      if (mathExpr) {
-        const a = parseFloat(mathExpr[1]);
-        const op = mathExpr[2].toLowerCase();
-        const b = parseFloat(mathExpr[3]);
-        let res = 0;
-        if (op === '+') res = a + b;
-        else if (op === '-') res = a - b;
-        else if (op === '*' || op === 'x' || op === '×') res = a * b;
-        else if (op === '/' || op === '÷') res = b !== 0 ? a / b : 'indefinido (divisão por zero)';
-        return `Cálculo resolvido, senhor: ${a} ${op} ${b} = ${res}. Se quiser, posso montar um exercício de razão, proporção ou porcentagem para a prova do dia 17/12.`;
-      }
+      document.getElementById('portfolioGrid').innerHTML = cfg.portfolio.map(item => `
+        <div class="card">
+          <div>
+            <span class="tag">${escapeHTML(item.category)}</span>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p style="color:var(--muted);font-size:14px;margin-top:8px;">${escapeHTML(item.desc)}</p>
+          </div>
+          <a href="#encomendar" class="btn btn-outline" style="justify-content:center;">Quero um igual</a>
+        </div>
+      `).join('');
 
-      const pctMatch = q.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de)?\s*(\d+(?:[.,]\d+)?)/);
-      if (pctMatch) {
-        const pct = parseFloat(pctMatch[1].replace(',', '.'));
-        const total = parseFloat(pctMatch[2].replace(',', '.'));
-        const val = (pct / 100) * total;
-        return `Para calcular ${pct}% de ${total}, multiplicamos ${pct} por ${total} e dividimos por 100. O resultado é ${val}. Isso cai direto na prova de Matemática dia 17/12!`;
-      }
+      document.getElementById('plansGrid').innerHTML = cfg.plans.map(plan => `
+        <div class="card">
+          <div>
+            <h3>${escapeHTML(plan.name)}</h3>
+            <div class="price" style="margin:10px 0;">${escapeHTML(plan.price)}</div>
+            <ul>
+              ${(plan.features || []).map(f => `<li>${escapeHTML(f)}</li>`).join('')}
+            </ul>
+          </div>
+          <a href="#encomendar" class="btn" style="justify-content:center;">Escolher Plano</a>
+        </div>
+      `).join('');
 
-      if (q.includes('razao') || q.includes('proporcao') || q.includes('porcentagem') || q.includes('matematica')) {
-        return EXAMS_7D[0].lesson;
-      }
-
-      // 4. Geografia (17/12)
-      if (q.includes('geografia') || q.includes('populac') || q.includes('natalidade') || q.includes('migracao') || q.includes('densidade')) {
-        return EXAMS_7D[1].lesson;
-      }
-
-      // 5. História (18/12)
-      if (q.includes('historia') || q.includes('nativista') || q.includes('colonia') || q.includes('escravidao') || q.includes('reinado') || q.includes('pedro')) {
-        return EXAMS_7D[2].lesson;
-      }
-
-      // 6. Cultura Baiana (18/12)
-      if (q.includes('cultura baiana') || q.includes('akotirene') || q.includes('gregorio') || q.includes('zelia') || q.includes('evanilton') || q.includes('pautado')) {
-        return EXAMS_7D[3].lesson;
-      }
-
-      // 7. Língua Portuguesa (21/12)
-      if (q.includes('portugues') || q.includes('mal e mau') || q.includes('sob e sobre') || q.includes('tras e traz') || q.includes('sujeito') || q.includes('predicado') || q.includes('genero') || q.includes('sinonimo') || q.includes('homonimo') || q.includes('paronimo')) {
-        return EXAMS_7D[4].lesson;
-      }
-
-      // 8. Educação Digital (21/12)
-      if (q.includes('educacao digital') || q.includes('seguranca') || q.includes('cibernetica') || q.includes('phishing') || q.includes('hash') || q.includes('2fa')) {
-        return EXAMS_7D[5].lesson;
-      }
-
-      // 9. Ciências (22/12)
-      if (q.includes('ciencias') || q.includes('maquina') || q.includes('calor') || q.includes('temperatura') || q.includes('estufa') || q.includes('ozonio') || q.includes('aquecimento')) {
-        return EXAMS_7D[6].lesson;
-      }
-
-      // 10. Arte, Inglês, Ed. Física e 2ª Chamada
-      if (q.includes('arte') || q.includes('musica') || q.includes('ingles') || q.includes('educacao fisica') || q.includes('segunda chamada') || q.includes('2 chamada')) {
-        return EXAMS_7D[7].lesson;
-      }
-
-      // 11. Saudações e status NexByel
-      if (q.includes('ola') || q.includes('oi') || q.includes('bom dia') || q.includes('boa tarde') || q.includes('boa noite')) {
-        return 'Olá, senhor. Como vamos começar hoje? Podemos revisar Matemática e Geografia para a prova de 17/12 ou gerenciar seus sites da NexByel.';
-      }
-
-      if (q.includes('nexbyel') || q.includes('cliente') || q.includes('site')) {
-        return `Na NexByel você tem ${state.clients.length} projeto(s) registrado(s). Posso ajudar a organizar prazos ou voltar para a revisão das provas do 7º D.`;
-      }
-
-      // 12. Resposta geral adaptativa para qualquer outra pergunta
-      return `Entendi sua pergunta sobre "${rawQuestion}", senhor. Aqui vai uma explicação direta: organize o conceito principal em três passos — definição, exemplo prático e aplicação na prova ou no dia a dia. Se essa pergunta for de alguma disciplina da sua prova (Matemática, Geografia, História, Cultura Baiana, Português, Educação Digital ou Ciências), me diga a matéria que eu adapto exatamente ao conteúdo do 7º D.`;
-    }
-
-    // =========================================================
-    // 5. VOZ NATURAL DO ALFRED (WEB SPEECH API)
-    // =========================================================
-    let availableVoices = [];
-
-    function populateVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      const ptVoices = voices.filter(v => v.lang.toLowerCase().includes('pt'));
-      availableVoices = ptVoices.length ? ptVoices : voices;
-
-      // Prioriza vozes naturais/neurais/Google em português
-      availableVoices.sort((a, b) => {
-        const score = (v) => {
-          const n = v.name.toLowerCase();
-          let s = 0;
-          if (v.lang.toLowerCase().includes('pt-br')) s += 10;
-          if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 8;
-          if (n.includes('google') || n.includes('microsoft') || n.includes('antonio') || n.includes('daniel')) s += 5;
-          return s;
-        };
-        return score(b) - score(a);
-      });
-
-      const select = document.getElementById('voiceSelect');
-      select.innerHTML = availableVoices.map(v =>
-        `<option value="${escapeHTML(v.voiceURI)}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`
+      document.getElementById('clientPlan').innerHTML = cfg.plans.map(p =>
+        `<option value="${escapeHTML(p.name)} (${escapeHTML(p.price)})">${escapeHTML(p.name)} —${escapeHTML(p.price)}</option>`
       ).join('');
-
-      if (state.voiceSettings.voiceURI && availableVoices.some(v => v.voiceURI === state.voiceSettings.voiceURI)) {
-        select.value = state.voiceSettings.voiceURI;
-      } else if (availableVoices[0]) {
-        state.voiceSettings.voiceURI = availableVoices[0].voiceURI;
-        select.value = availableVoices[0].voiceURI;
-      }
     }
 
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    function speakAlfred(text, onEndCallback) {
-      if (!('speechSynthesis' in window)) {
-        if (onEndCallback) onEndCallback();
+    document.getElementById('sendOrderBtn').onclick = () => {
+      const cfg = getSiteConfig();
+      const name = document.getElementById('clientName').value.trim();
+      const plan = document.getElementById('clientPlan').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+      if (!name) {
+        alert('Por favor, informe seu nome.');
         return;
       }
-      window.speechSynthesis.cancel();
-
-      const cleanText = String(text)
-        .replace(/[📘🌍🏛️🎭📝🛡️🔬📌💡•]/g, '')
-        .replace(/\n+/g, '. ');
-
-      const utterance = new SpeechSynthesisUtterance(cleanText);
-      const selectedVoice = availableVoices.find(v => v.voiceURI === state.voiceSettings.voiceURI);
-      if (selectedVoice) utterance.voice = selectedVoice;
-      utterance.lang = 'pt-BR';
-      utterance.rate = Number(state.voiceSettings.rate) || 1.02;
-      utterance.pitch = Number(state.voiceSettings.pitch) || 1.00;
-
-      const orb = document.getElementById('alfredOrb');
-      utterance.onstart = () => orb && orb.classList.add('speaking');
-      utterance.onend = () => {
-        orb && orb.classList.remove('speaking');
-        if (onEndCallback) onEndCallback();
-      };
-      utterance.onerror = () => {
-        orb && orb.classList.remove('speaking');
-        if (onEndCallback) onEndCallback();
-      };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    // =========================================================
-    // 6. MODO LIGAÇÃO CONTÍNUA (SEM PALAVRA-CHAVE)
-    // =========================================================
-    let recognition = null;
-    let callActive = false;
-    let callSeconds = 0;
-    let callTimerInterval = null;
-
-    function initSpeechRecognition() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) return null;
-      const rec = new SpeechRec();
-      rec.lang = 'pt-BR';
-      rec.interimResults = false;
-      rec.continuous = false;
-
-      rec.onstart = () => {
-        document.getElementById('alfredOrb').classList.add('listening');
-        document.getElementById('callStateTitle').textContent = 'Alfred Ouvindo...';
-      };
-
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        handleUserCallInput(transcript);
-      };
-
-      rec.onerror = () => {
-        document.getElementById('alfredOrb').classList.remove('listening');
-        document.getElementById('callStateTitle').textContent = 'Alfred Conectado';
-      };
-
-      rec.onend = () => {
-        document.getElementById('alfredOrb').classList.remove('listening');
-      };
-
-      return rec;
-    }
-
-    function appendCallMessage(sender, text) {
-      const box = document.getElementById('callTranscript');
-      const div = document.createElement('div');
-      div.className = `msg-bubble ${sender === 'user' ? 'msg-user' : 'msg-alfred'}`;
-      div.innerHTML = `<strong>${sender === 'user' ? 'Você' : 'Alfred'}:</strong> ${escapeHTML(text)}`;
+      const msg = encodeURIComponent(`Olá! Vim pelo site ${cfg.brandFirst}${cfg.brandSecond}.\nNome: ${name}\nPlano:${plan}\nDetalhes: ${notes \vert{}\vert{} 'Sem observações'}`); const phone = String(cfg.whatsapp \vert{}\vert{} '').replace(/\D/g, ''); window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener,noreferrer'); };  // Escuta comandos em tempo real enviados pelo J.A.R.V.I.S. window.addEventListener('storage', (e) => { if (e.key === SITE_CONFIG_KEY) renderSite(); });  if ('BroadcastChannel' in window) { const channel = new BroadcastChannel('jarvis_site_control'); channel.onmessage = () => renderSite(); }  renderSite(); </script> </body> </html> ```  ---  ### Arquivo 2: `jarvis.html` (A IA J.A.R.V.I.S. com Acesso Total ao Site)  Este arquivo é o seu **J.A.R.V.I.S. separado**. Você pode perguntar **qualquer coisa** (estudos, programação, ideias, matemática, textos — conectado à API Gemini se você colocar sua chave no menu de configurações, ou usando o motor inteligente local como fallback) e também **dar ordens diretas para alterar o site**, como:  * *"Mude o título do site para Criamos o Site da Sua Empresa Hoje"* * *"Troque a cor do site para azul"* (ou verde, roxo, amarelo, vermelho, rosa) * *"Coloque um aviso no topo: Promoção de 20\% essa semana!"* * *"Adicione um projeto no portfólio chamado Pizzaria Napoli"* * *"Mude o preço do primeiro plano para R$ 149"* * *"Altere o WhatsApp do site para 5571988887777"* * *"Restaure o site original"*  ```html <!DOCTYPE html> <html lang="pt-BR"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>J.A.R.V.I.S. — Núcleo de Inteligência & Controle Total do Site</title> <style> :root { --bg: #05060a; --panel: #0d1018; --soft: #151a26; --border: rgba(56, 189, 248, 0.22); --cyan: #38bdf8; --pink: #ff1488; --green: #22c55e; --text: #f8fafc; --muted: #94a3b8; }  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }  body { background: radial-gradient(circle at top, #0c1b2e 0\%, var(--bg) 55\%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }  header { padding: 14px 20px; background: rgba(5, 6, 10, 0.9); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }  .title-area { display: flex; align-items: center; gap: 12px; }  .core-dot { width: 14px; height: 14px; border-radius: 50\%; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }  .btn { background: var(--soft); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }  .btn:hover { border-color: var(--cyan); }  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; }  .btn-pink { background: linear-gradient(135deg, var(--pink), #be185d); border: none; }  .layout { max-width: 1240px; width: 100\%; margin: 0 auto; padding: 18px; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; flex: 1; }  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }  .chat-box { flex: 1; min-height: 360px; max-height: 56vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }  .msg { padding: 12px 15px; border-radius: 14px; font-size: 14px; line-height: 1.55; max-width: 88\%; white-space: pre-line; }  .msg.user { align-self: flex-end; background: rgba(255, 20, 136, 0.16); border: 1px solid rgba(255, 20, 136, 0.35); }  .msg.jarvis { align-self: flex-start; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); }  .msg.system-action { align-self: center; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.38); color: #86efac; font-size: 13px; max-width: 100\%; }  .input-bar { display: flex; gap: 8px; }  input, select { width: 100\%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 10px; font-size: 14px; outline: none; }  input:focus { border-color: var(--cyan); }  .chips { display: flex; flex-wrap: wrap; gap: 6px; }  .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); color: var(--cyan); cursor: pointer; }  .status-item { background: var(--soft); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 12px; font-size: 13px; }  .status-item span { display: block; color: var(--muted); font-size: 11px; } </style> </head> <body>  <header> <div class="title-area"> <div class="core-dot"></div> <div> <strong style="font-size:17px;letter-spacing:1px;">J.A.R.V.I.S. <span style="color:var(--cyan);">OS</span></strong> <div style="font-size:12px;color:var(--muted);">IA Geral + Acesso Total ao Site (index.html)</div> </div> </div>  <div style="display:flex;gap:8px;flex-wrap:wrap;"> <a href="index.html" target="_blank" class="btn btn-pink">🌐 Abrir Site ao Vivo</a> <button class="btn" id="voiceToggleBtn">🔊 Voz: Ligada</button> </div> </header>  <main class="layout"> <!-- COLUNA ESQUERDA: CONVERSA E COMANDOS COM J.A.R.V.I.S. --> <section class="panel"> <div class="chat-box" id="chatBox"></div>  <div class="chips"> <button class="chip" onclick="sendQuick('Mude o título do site para Criamos Sites Incríveis em 24h')">✏️ Mudar título do site</button> <button class="chip" onclick="sendQuick('Troque a cor do site para azul')">🎨 Cor Azul</button> <button class="chip" onclick="sendQuick('Coloque um aviso no topo: Promoção relâmpago — Sites a partir de R$ 149!')">📢 Aviso no topo</button> <button class="chip" onclick="sendQuick('Adicione um projeto no portfólio chamado Barbearia Imperial')">➕ Novo portfólio</button> <button class="chip" onclick="sendQuick('Me explique o que é HTML, JavaScript e Java')">🎓 Estudar programação</button> </div>  <div class="input-bar"> <button class="btn" id="micBtn" title="Falar comando">🎙️</button> <input type="text" id="userInput" placeholder="Pergunte qualquer coisa ou mande o J.A.R.V.I.S. alterar o site..." /> <button class="btn btn-primary" id="sendBtn">Enviar</button> </div> </section>  <!-- COLUNA DIREITA: ESTADO DO SITE EM TEMPO REAL & API GEMINI --> <aside class="panel"> <h2 style="font-size:16px;">🎛️ Controle Total do Site</h2> <p style="font-size:12.5px;color:var(--muted);"> Tudo o que você mandar o J.A.R.V.I.S. mudar aqui atualiza o <strong>index.html</strong> instantaneamente. </p>  <div class="status-item"> <span>TÍTULO ATUAL DO SITE</span> <strong id="liveTitle">-</strong> </div>  <div class="status-item"> <span>COR PRINCIPAL & WHATSAPP</span> <strong id="liveColorWa">-</strong> </div>  <div class="status-item"> <span>AVISO NO TOPO</span> <strong id="liveBanner">Desativado</strong> </div>  <div class="status-item"> <span>MODELOS NO PORTFÓLIO / PLANOS</span> <strong id="liveCounts">-</strong> </div>  <button class="btn" id="resetSiteBtn">🔄 Restaurar Padrão do Site</button>  <hr style="border-color:var(--border);" />  <h3 style="font-size:14px;">🧠 Chave API Gemini (Opcional)</h3> <p style="font-size:12px;color:var(--muted);"> Cole sua chave do Google AI Studio para o J.A.R.V.I.S. responder qualquer assunto avançado com Gemini: </p> <input type="password" id="geminiKeyInput" placeholder="Cole sua API Key aqui..." /> <button class="btn btn-primary" id="saveKeyBtn">Salvar Chave IA</button> </aside> </main>  <script> const SITE_CONFIG_KEY = 'nexbyel_live_site_config_v1'; const JARVIS_KEY_STORAGE = 'jarvis_gemini_api_key_v1'; let voiceEnabled = true;  const DEFAULT_SITE_CONFIG = { brandFirst: 'NEX', brandSecond: 'BYEL', accentColor: '#ff1488', promoBanner: '', heroTag: 'Agência Digital & Web Design', heroTitle: 'Sites modernos que transformam visitantes em clientes', heroSubtitle: 'Criamos sites rápidos, responsivos e personalizados para restaurantes, barbearias, lojas e empresas locais.', whatsapp: '5571999999999', footerText: '© 2026 NexByel — Todos os direitos reservados.', portfolio: [ { title: 'Hamburgo Burguer', category: 'Restaurante & Delivery', desc: 'Cardápio digital interativo com pedido direto no WhatsApp.' }, { title: 'Barber Shop Elite', category: 'Barbearia', desc: 'Vitrine de cortes, tabela de preços e agendamento rápido.' }, { title: 'Game Store BR', category: 'Loja Digital', desc: 'Catálogo gamer em alto contraste com checkout Pix.' } ], plans: [ { name: 'Landing Page Express', price: 'R$ 199', features: ['Página única responsiva', 'Botão direto WhatsApp', 'Publicação gratuita'] }, { name: 'Site Profissional', price: 'R$ 349', features: ['Até 4 seções completas', 'Catálogo de produtos/serviços', 'Design exclusivo da marca'] }, { name: 'Loja / Sistema Sob Medida', price: 'R$ 599', features: ['Checkout Pix e formulário', 'Painel personalizado', 'Suporte prioritário'] } ] };  const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('jarvis_site_control') : null;  function getSiteConfig() { try { const raw = localStorage.getItem(SITE_CONFIG_KEY); if (!raw) return structuredClone(DEFAULT_SITE_CONFIG); return { ...structuredClone(DEFAULT_SITE_CONFIG), ...JSON.parse(raw) }; } catch (_) { return structuredClone(DEFAULT_SITE_CONFIG); } }  function updateSiteConfig(mutatorFn) { const cfg = getSiteConfig(); mutatorFn(cfg); localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(cfg)); if (channel) channel.postMessage({ updated: true }); refreshInspector(); return cfg; }  function refreshInspector() { const cfg = getSiteConfig(); document.getElementById('liveTitle').textContent = cfg.heroTitle; document.getElementById('liveColorWa').textContent = `${cfg.accentColor} • WhatsApp: ${cfg.whatsapp}`; document.getElementById('liveBanner').textContent = cfg.promoBanner \vert{}\vert{} 'Desativado'; document.getElementById('liveCounts').textContent = `${cfg.portfolio.length} modelos • ${cfg.plans.length} planos`; }  function addMessage(role, text) { const box = document.getElementById('chatBox'); const div = document.createElement('div'); div.className = `msg ${role}`;
+      div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
 
-    function handleUserCallInput(text) {
-      const clean = String(text ?? '').trim();
-      if (!clean) return;
-      appendCallMessage('user', clean);
-
-      const reply = askAlfredBrain(clean);
-      appendCallMessage('alfred', reply);
-      document.getElementById('alfredStudyOutput').textContent = reply;
-
-      speakAlfred(reply, () => {
-        if (callActive && recognition) {
-          try { recognition.start(); } catch (_) {}
-        }
-      });
+    function speak(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'pt-BR';
+      u.rate = 1.03;
+      window.speechSynthesis.speak(u);
     }
 
-    function openCallModal(initialPrompt = '') {
-      callActive = true;
-      callSeconds = 0;
-      document.getElementById('callModal').classList.add('open');
-      document.getElementById('callTranscript').innerHTML = '';
+    // =========================================================
+    // EXECUTOR DE ORDENS NO SITE (ACESSO TOTAL DO J.A.R.V.I.S.)
+    // =========================================================
+    function tryExecuteSiteCommand(rawText) {
+      const lower = rawText.toLowerCase();
 
-      clearInterval(callTimerInterval);
-      callTimerInterval = setInterval(() => {
-        callSeconds++;
-        const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-        const s = String(callSeconds % 60).padStart(2, '0');
-        document.getElementById('callTimer').textContent = `${m}:${s}`;
-      }, 1000);
+      // 1. Mudar título principal do site
+      const titleMatch = rawText.match(/(?:mud[ae]|alter[ae]|troqu[ae]|coloque)\s+(?:o\s+)?t[íi]tulo(?:\s+do\s+site)?\s+(?:para|:)\s*(.+)/i);
+      if (titleMatch) {
+        const newTitle = titleMatch[1].trim();
+        updateSiteConfig(cfg => { cfg.heroTitle = newTitle; });
+        return `Título principal do site alterado para: "${newTitle}".`;
+      }
 
-      if (!recognition) recognition = initSpeechRecognition();
+      // 2. Mudar subtítulo
+      const subMatch = rawText.match(/(?:mud[ae]|alter[ae]|troqu[ae])\s+(?:o\s+)?subt[íi]tulo(?:\s+do\s+site)?\s+(?:para|:)\s*(.+)/i);
+      if (subMatch) {
+        const newSub = subMatch[1].trim();
+        updateSiteConfig(cfg => { cfg.heroSubtitle = newSub; });
+        return `Subtítulo do site atualizado para: "${newSub}".`;
+      }
 
-      if (initialPrompt) {
-        handleUserCallInput(initialPrompt);
-      } else {
-        const welcome = 'Olá, senhor. Pode perguntar qualquer questão escolar ou assunto agora mesmo.';
-        appendCallMessage('alfred', welcome);
-        speakAlfred(welcome, () => {
-          if (callActive && recognition) {
-            try { recognition.start(); } catch (_) {}
-          }
+      // 3. Mudar nome da marca
+      const brandMatch = rawText.match(/(?:mud[ae]|alter[ae]|troqu[ae])\s+(?:o\s+)?nome\s+(?:da\s+marca|do\s+site)\s+(?:para|:)\s*(.+)/i);
+      if (brandMatch) {
+        const full = brandMatch[1].trim();
+        const mid = Math.ceil(full.length / 2);
+        updateSiteConfig(cfg => {
+          cfg.brandFirst = full.slice(0, mid).toUpperCase();
+          cfg.brandSecond = full.slice(mid).toUpperCase();
         });
+        return `Marca do site alterada para "${full}".`;
       }
-    }
 
-    function openCallAndAsk(prompt) {
-      openCallModal(prompt);
-    }
-
-    function closeCallModal() {
-      callActive = false;
-      clearInterval(callTimerInterval);
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      if (recognition) {
-        try { recognition.stop(); } catch (_) {}
-      }
-      document.getElementById('callModal').classList.remove('open');
-    }
-
-    // =========================================================
-    // 7. ESTUDO GUIADO PELAS PROVAS MAIS PRÓXIMAS
-    // =========================================================
-    function startGuidedStudy(index) {
-      const safeIndex = Math.max(0, Math.min(index, EXAMS_7D.length - 1));
-      state.studyIndex = safeIndex;
-      const exam = EXAMS_7D[safeIndex];
-      const output = `📅 PROVA ${exam.order} (${exam.date}) — ${exam.subject.toUpperCase()} (${exam.teacher})\n\n${exam.lesson}`;
-      document.getElementById('alfredStudyOutput').textContent = output;
-      speakAlfred(`Estudando agora ${exam.subject}, prova do dia ${exam.date}. ${exam.lesson}`);
-    }
-
-    function renderExams() {
-      const list = document.getElementById('examList');
-      list.innerHTML = EXAMS_7D.map((ex, idx) => `
-        <div class="exam-item ${idx <= 1 ? 'priority' : ''}">
-          <div class="exam-top">
-            <span class="exam-title">${escapeHTML(ex.date)} • ${escapeHTML(ex.subject)}</span>
-            <span class="badge ${idx <= 1 ? '' : 'badge-cyan'}">${escapeHTML(ex.priorityLabel)}</span>
-          </div>
-          <div class="exam-meta">${escapeHTML(ex.teacher)}</div>
-          <div class="exam-topics"><strong>Conteúdo:</strong> ${escapeHTML(ex.topics)}</div>
-          <div class="exam-actions">
-            <button class="btn btn-pink" onclick="startGuidedStudy(${idx})">🎙️ Estudar com Alfred</button>
-            <button class="btn" onclick="openCallAndAsk('Me explique a matéria de ${escapeHTML(ex.subject)} da prova do dia ${escapeHTML(ex.date)}')">
-              📞 Tirar dúvida na ligação
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================
-    // 8. RENDERIZAÇÃO DE CLIENTES, TAREFAS, ATALHOS E RELÓGIO
-    // =========================================================
-    function renderClients() {
-      const container = document.getElementById('clientList');
-      if (!state.clients.length) {
-        container.innerHTML = '<small style="color:var(--muted);">Nenhum site cadastrado ainda.</small>';
-        return;
-      }
-      container.innerHTML = state.clients.map(c => `
-        <div class="item-row">
-          <div class="item-info">
-            <strong>${escapeHTML(c.name)} • R$ ${Number(c.value || 0).toFixed(2)}</strong>
-            <small>Status: ${escapeHTML(c.status)} | WhatsApp: ${escapeHTML(c.phone || 'Não informado')}</small>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-danger" onclick="deleteClient(${c.id})">Excluir</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderTasks() {
-      const container = document.getElementById('taskList');
-      if (!state.tasks.length) {
-        container.innerHTML = '<small style="color:var(--muted);">Nenhuma missão pendente.</small>';
-        return;
-      }
-      container.innerHTML = state.tasks.map(t => `
-        <div class="item-row">
-          <div class="item-info">
-            <strong class="${t.done ? 'done-text' : ''}">${escapeHTML(t.title)}</strong>
-            <small>${escapeHTML(t.cat)}</small>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-green" onclick="toggleTask(${t.id})">${t.done ? '↩️' : '✓'}</button>
-            <button class="btn btn-danger" onclick="deleteTask(${t.id})">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderShortcuts() {
-      const box = document.getElementById('shortcutList');
-      box.innerHTML = state.shortcuts.map((s, idx) => `
-        <div class="item-row" style="padding:8px;">
-          <div class="item-info">
-            <strong>"${escapeHTML(s.trigger)}"</strong>
-            <small>${escapeHTML(s.reply)}</small>
-          </div>
-          <button class="btn btn-danger" onclick="deleteShortcut(${idx})">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function renderAll() {
-      renderExams();
-      renderClients();
-      renderTasks();
-      renderShortcuts();
-
-      const totalRev = state.clients.reduce((acc, c) => acc + (Number(c.value) || 0), 0);
-      const doneTasks = state.tasks.filter(t => t.done).length;
-
-      document.getElementById('kpiClients').textContent = state.clients.length;
-      document.getElementById('kpiRevenue').textContent = `R$ ${totalRev.toLocaleString('pt-BR')}`;
-      document.getElementById('kpiTasks').textContent = `${doneTasks}/${state.tasks.length}`;
-    }
-
-    function deleteClient(id) {
-      state.clients = state.clients.filter(c => c.id !== id);
-      saveState();
-    }
-
-    function toggleTask(id) {
-      state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      saveState();
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      saveState();
-    }
-
-    function deleteShortcut(idx) {
-      state.shortcuts.splice(idx, 1);
-      saveState();
-    }
-
-    // =========================================================
-    // 9. EVENTOS DE INTERFACE
-    // =========================================================
-    document.getElementById('openDrawerBtn').onclick = () => {
-      document.getElementById('alfredDrawer').classList.add('open');
-      document.getElementById('drawerBackdrop').classList.add('open');
-    };
-
-    function closeDrawer() {
-      document.getElementById('alfredDrawer').classList.remove('open');
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    }
-
-    document.getElementById('closeDrawerBtn').onclick = closeDrawer;
-    document.getElementById('drawerBackdrop').onclick = closeDrawer;
-
-    document.getElementById('voiceSelect').onchange = (e) => {
-      state.voiceSettings.voiceURI = e.target.value;
-      saveState();
-    };
-
-    document.getElementById('rateRange').oninput = (e) => {
-      state.voiceSettings.rate = parseFloat(e.target.value);
-      document.getElementById('rateVal').textContent = `${state.voiceSettings.rate.toFixed(2)}x`;
-      saveState();
-    };
-
-    document.getElementById('pitchRange').oninput = (e) => {
-      state.voiceSettings.pitch = parseFloat(e.target.value);
-      document.getElementById('pitchVal').textContent = state.voiceSettings.pitch.toFixed(2);
-      saveState();
-    };
-
-    document.getElementById('testVoiceBtn').onclick = () => {
-      speakAlfred('Olá, senhor. Esta é a minha nova voz calibrada para nossos estudos e projetos.');
-    };
-
-    document.getElementById('addShortcutBtn').onclick = () => {
-      const trigger = document.getElementById('shortcutTrigger').value.trim();
-      const reply = document.getElementById('shortcutReply').value.trim();
-      if (!trigger || !reply) return;
-      state.shortcuts.push({ trigger, reply });
-      document.getElementById('shortcutTrigger').value = '';
-      document.getElementById('shortcutReply').value = '';
-      saveState();
-    };
-
-    document.getElementById('startCallBtn').onclick = () => openCallModal();
-    document.getElementById('endCallBtn').onclick = closeCallModal;
-    document.getElementById('stopSpeakBtn').onclick = () => {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    };
-
-    document.getElementById('toggleMicBtn').onclick = () => {
-      if (!recognition) recognition = initSpeechRecognition();
-      if (recognition) {
-        try { recognition.start(); } catch (_) {}
-      } else {
-        alert('Seu navegador não suporta reconhecimento de voz. Use o campo de texto abaixo.');
-      }
-    };
-
-    document.getElementById('callSendTextBtn').onclick = () => {
-      const input = document.getElementById('callTextInput');
-      handleUserCallInput(input.value);
-      input.value = '';
-    };
-
-    document.getElementById('callTextInput').onkeydown = (e) => {
-      if (e.key === 'Enter') {
-        handleUserCallInput(e.target.value);
-        e.target.value = '';
-      }
-    };
-
-    document.getElementById('studyNextExamBtn').onclick = () => startGuidedStudy(0);
-
-    document.getElementById('quickQuestionBtn').onclick = () => {
-      const input = document.getElementById('quickQuestionInput');
-      const q = input.value.trim();
-      if (!q) return;
-      const reply = askAlfredBrain(q);
-      document.getElementById('alfredStudyOutput').textContent = reply;
-      speakAlfred(reply);
-      input.value = '';
-    };
-
-    document.getElementById('quickQuestionInput').onkeydown = (e) => {
-      if (e.key === 'Enter') document.getElementById('quickQuestionBtn').click();
-    };
-
-    document.getElementById('addClientBtn').onclick = () => {
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const value = parseFloat(document.getElementById('clientValue').value) || 0;
-      const status = document.getElementById('clientStatus').value;
-      if (!name) return;
-      state.clients.push({ id: Date.now(), name, phone, value, status });
-      document.getElementById('clientName').value = '';
-      document.getElementById('clientPhone').value = '';
-      document.getElementById('clientValue').value = '';
-      saveState();
-    };
-
-    document.getElementById('addTaskBtn').onclick = () => {
-      const title = document.getElementById('taskTitle').value.trim();
-      const cat = document.getElementById('taskCat').value;
-      if (!title) return;
-      state.tasks.push({ id: Date.now(), title, cat, done: false });
-      document.getElementById('taskTitle').value = '';
-      saveState();
-    };
-
-    document.getElementById('exportBackupBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'backup_alfred_nexbyel.json';
-      a.click();
-    };
-
-    document.getElementById('importBackupInput').onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          state = { ...structuredClone(defaultState), ...imported };
-          saveState();
-        } catch (err) {
-          console.error('[LOG INTERNO]', err);
-          alert('Arquivo de backup inválido.');
+      // 4. Mudar cor do site
+      if (lower.includes('cor') && (lower.includes('site') || lower.includes('mud') || lower.includes('troq') || lower.includes('alter'))) {
+        const colorMap = {
+          azul: '#0ea5e9',
+          verde: '#22c55e',
+          roxo: '#a855f7',
+          vermelho: '#ef4444',
+          amarelo: '#eab308',
+          laranja: '#f97316',
+          rosa: '#ff1488'
+        };
+        for (const [name, hex] of Object.entries(colorMap)) {
+          if (lower.includes(name)) {
+            updateSiteConfig(cfg => { cfg.accentColor = hex; });
+            return `Cor principal do site alterada para ${name} (${hex}).`;
+          }
         }
-      };
-      reader.readAsText(file);
-    };
+        const hexMatch = rawText.match(/#[0-9a-fA-F]{6}/);
+        if (hexMatch) {
+          updateSiteConfig(cfg => { cfg.accentColor = hexMatch[0]; });
+          return `Cor principal do site alterada para ${hexMatch[0]}.`;
+        }
+      }
 
-    function updateClock() {
-      const now = new Date();
-      const h = now.getHours();
-      const greeting = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-      document.getElementById('heroGreeting').textContent = `${greeting}, senhor. Sistema Alfred operacional.`;
-      document.getElementById('clockStatus').textContent =
-        `${now.toLocaleDateString('pt-BR')} • ${now.toLocaleTimeString('pt-BR')} • Próxima prova: 17/12`;
+      // 5. Aviso / Banner no topo
+      if (lower.includes('remover aviso') || lower.includes('tirar aviso') || lower.includes('desativar aviso')) {
+        updateSiteConfig(cfg => { cfg.promoBanner = ''; });
+        return 'Aviso do topo do site removido.';
+      }
+      const bannerMatch = rawText.match(/(?:aviso|banner)(?:\s+no\s+topo)?\s*(?:para|:)\s*(.+)/i);
+      if (bannerMatch) {
+        const text = bannerMatch[1].trim();
+        updateSiteConfig(cfg => { cfg.promoBanner = text; });
+        return `Aviso ativado no topo do site: "${text}".`;
+      }
+
+      // 6. Alterar WhatsApp
+      const waMatch = rawText.match(/(?:whatsapp|numero|n[úu]mero)(?:\s+do\s+site)?\s+(?:para|:)\s*([0-9+\s()-]{8,20})/i);
+      if (waMatch) {
+        const digits = waMatch[1].replace(/\D/g, '');
+        updateSiteConfig(cfg => { cfg.whatsapp = digits; });
+        return `Número de WhatsApp do site atualizado para ${digits}.`;
+      }
+
+      // 7. Adicionar projeto ao portfólio
+      const portMatch = rawText.match(/(?:adicion[ae]|coloque|cri[ae])\s+(?:um\s+)?(?:projeto|modelo|site)(?:\s+no\s+portf[óo]lio)?\s+(?:chamado|:)\s*(.+)/i);
+      if (portMatch) {
+        const title = portMatch[1].trim();
+        updateSiteConfig(cfg => {
+          cfg.portfolio.unshift({
+            title,
+            category: 'Projeto Personalizado',
+            desc: 'Site responsivo criado sob medida pela NexByel.'
+          });
+        });
+        return `Novo modelo "${title}" adicionado ao portfólio do site.`;
+      }
+
+      // 8. Mudar preço do primeiro plano
+      const priceMatch = rawText.match(/(?:pre[çc]o|valor)(?:\s+do\s+primeiro\s+plano|\s+inicial)?\s+(?:para|:)\s*(R\$\s*\d+(?:[.,]\d+)?|\d+)/i);
+      if (priceMatch) {
+        let p = priceMatch[1].trim();
+        if (!p.toUpperCase().startsWith('R$')) p = `R$ ${p}`;
+        updateSiteConfig(cfg => {
+          if (cfg.plans[0]) cfg.plans[0].price = p;
+        });
+        return `Preço do plano inicial atualizado para ${p}.`;
+      }
+
+      // 9. Restaurar site
+      if (lower.includes('restaurar') && lower.includes('site')) {
+        localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(DEFAULT_SITE_CONFIG));
+        if (channel) channel.postMessage({ updated: true });
+        refreshInspector();
+        return 'Site restaurado para as configurações originais.';
+      }
+
+      return null;
     }
 
-    document.getElementById('rateRange').value = state.voiceSettings.rate;
-    document.getElementById('rateVal').textContent = `${Number(state.voiceSettings.rate).toFixed(2)}x`;
-    document.getElementById('pitchRange').value = state.voiceSettings.pitch;
-    document.getElementById('pitchVal').textContent = Number(state.voiceSettings.pitch).toFixed(2);
-
-    updateClock();
-    setInterval(updateClock, 1000);
-    renderAll();
-  </script>
-</body>
-</html>
+    // =========================================================
+    // RESPOSTA DE IA (API GEMINI OU MOTOR LOCAL INTEGRADO)
+    // =========================================================
+    async function askJarvisAI(question) {
+      const apiKey = localStorage.getItem(JARVIS_KEY_STORAGE) || '';
+      if (apiKey) {
+        try {
+          const resp = await fetch(`
